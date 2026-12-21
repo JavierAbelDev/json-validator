@@ -1,0 +1,88 @@
+* { box-sizing: border-box }
+:root {
+  color-scheme: dark;
+  --page: #090f1b; --surface: #101928; --code: #0c1422; --edge: #28364b;
+  --fg: #eff5ff; --muted: #9aacc4; --accent: #50baff; --good: #57dfb6;
+  --error: #ff968d; --active: #1c304f; --ink: #adceff;
+}
+:root.light {
+  color-scheme: light;
+  --page: #f4f7fc; --surface: white; --code: #fcfdff; --edge: #d1dbea;
+  --fg: #112343; --muted: #516783; --accent: #005ac5; --good: #007556;
+  --error: #b72231; --active: #e6efff; --ink: #11498b;
+}
+body { margin: 0; color: var(--fg); background: var(--page); font: 16px/1.5 system-ui, sans-serif }
+.wrap { width: min(1180px, 92%); margin: auto }
+header { border-bottom: 1px solid var(--edge) }
+.bar, .brand, .privacy, button, .toolbar, .modes, .head, .foot, footer {
+  display: flex; align-items: center; gap: 8px
+}
+.bar { height: 74px; gap: 22px }
+.brand { font-weight: 650; font-size: 19px; letter-spacing: -.6px; gap: 12px }
+.brand b { color: var(--accent); font: bold 29px/1 Consolas, monospace; letter-spacing: -5px; padding-right: 5px }
+.brand b span { font-size: 19px; vertical-align: 2px; margin: 0 3px }
+.privacy { margin-left: auto; color: var(--muted); font-size: 14px }
+.privacy svg { color: var(--good) }
+.symbols { position: absolute; width: 0; height: 0 }
+svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; stroke-linecap: round }
+h1 { margin: 40px 0 5px; font-size: clamp(32px, 4vw, 48px); line-height: 1.15; letter-spacing: -.05em }
+h1 span, a { color: var(--accent) }
+p { margin: 0; color: var(--muted) }
+button, select {
+  min-height: 38px; border: 1px solid var(--edge); border-radius: 8px;
+  background: var(--surface); color: var(--fg); cursor: pointer; padding: 0 13px;
+  font: 550 14px system-ui, sans-serif; justify-content: center
+}
+button:hover:enabled, select:enabled:hover { background: var(--active); color: var(--accent) }
+button:disabled, select:disabled { opacity: .5; cursor: default }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px }
+[hidden] { display: none }
+#theme { width: 38px; padding: 0 }
+.toolbar { margin: 30px 0 14px; gap: 12px; flex-wrap: wrap }
+.modes { border: 1px solid var(--edge); padding: 3px; border-radius: 10px; background: var(--code); gap: 2px }
+.modes button, .head button, #jump, #example { border: 0; background: none; min-height: 32px; color: var(--muted) }
+.modes [aria-pressed=true] { color: var(--accent); background: var(--active); border-radius: 6px }
+#example { margin-left: auto; color: var(--accent) }
+#open { background: #1366df; border-color: #257aff; color: #fff }
+#open:hover { background: #0758c7 }
+.editors { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 18px }
+section { border: 1px solid var(--edge); border-radius: 14px; overflow: hidden; background: var(--surface); display: flex; flex-direction: column }
+.head, .foot { padding: 0 16px; min-height: 54px; flex-wrap: wrap }
+.head { border-bottom: 1px solid var(--edge) }
+.head label { font-weight: 600; font-size: 15px; margin-right: auto }
+.head button, #jump { padding: 0 6px; font-size: 13px }
+.head button:enabled { color: var(--fg) }
+.code { display: flex; flex: 1; background: var(--code) }
+textarea, pre {
+  height: clamp(330px, 45vh, 640px); margin: 0; border: 0; padding: 18px 14px;
+  font: 14px/24px Consolas, "Liberation Mono", monospace; tab-size: 2;
+}
+pre { color: var(--muted); opacity: .75; text-align: right; min-width: 46px; overflow: hidden; user-select: none }
+textarea { flex: 1; border-left: 1px solid var(--edge); background: transparent; color: var(--fg); resize: none; min-width: 0 }
+textarea:focus { outline-offset: -2px }
+textarea::placeholder { color: var(--muted) }
+#output { color: var(--ink) }
+.foot { border-top: 1px solid var(--edge); color: var(--muted); min-height: 44px; font-size: 13px; padding-block: 6px; justify-content: space-between }
+#status::before { content: "●"; margin-right: 8px; font-size: 12px }
+.good, #feedback { color: var(--good) }
+.bad, #note, #jump { color: var(--error); overflow-wrap: anywhere }
+#note:not(:empty) { margin-top: 12px }
+footer { color: var(--muted); justify-content: space-between; font-size: 13px; margin: 26px 0 }
+a { text-decoration: none }
+a:hover { text-decoration: underline }
+@media (max-width: 760px) {
+  .editors { grid-template-columns: minmax(0,1fr) }
+  .bar { height: 62px; gap: 10px }
+  .privacy { font-size: 0; gap: 0 }
+  h1 { margin-top: 24px }
+  .toolbar { margin-top: 20px; gap: 8px }
+  #example { margin-left: 0 }
+  textarea, pre { height: 255px; padding: 12px 9px; font-size: 13px }
+  pre { min-width: 32px }
+  .head { min-height: 46px; padding-inline: 12px }
+}
+@media (max-width: 540px) {
+  .toolbar { display: grid; grid-template-columns: 1fr auto }
+  .modes button { flex: 1; padding-inline: 6px }
+  select, #open { padding-inline: 8px }
+}

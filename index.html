@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>JSON Validator · Javier Abel</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="core.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="shield" viewBox="0 0 24 24"><path d="M12 3 4 6v5q0 7 8 10 8-3 8-10V6zM9 12l2 2 4-5"/></symbol>
+    <symbol id="copyIcon" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M15 6V5q0-2-2-2H5Q3 3 3 5v8q0 2 2 2h1"/></symbol>
+    <symbol id="downloadIcon" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+    <symbol id="fileIcon" viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5zM14 3v6h5M9 13h6m-6 4h4"/></symbol>
+    <symbol id="themeIcon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path fill="currentColor" d="M12 4a8 8 0 0 0 0 16z"/></symbol>
+  </svg>
+  <header><div class="wrap bar">
+    <div class="brand"><b aria-hidden="true">{<span>✓</span>}</b>JSON Validator</div>
+    <span class="privacy"><svg><use href="#shield"/></svg>Local processing</span>
+    <button id="theme" aria-label="Toggle color theme" title="Toggle color theme"><svg><use href="#themeIcon"/></svg></button>
+  </div></header>
+  <main class="wrap">
+    <h1>Check your JSON<span>.</span></h1>
+    <p>Paste a value or open a file. Your data stays in this tab.</p>
+    <div class="toolbar">
+      <div class="modes" role="group" aria-label="Output style">
+        <button id="format" aria-pressed="true">Format</button>
+        <button id="minify" aria-pressed="false">Minify</button>
+      </div>
+      <select id="spaces" aria-label="Indentation">
+        <option value="2">2 spaces</option><option value="4">4 spaces</option>
+      </select>
+      <button id="example">Try example</button>
+      <button id="open"><svg><use href="#fileIcon"/></svg>Open file</button>
+      <input type="file" id="file" accept=".json,.txt,application/json" hidden>
+    </div>
+    <div class="editors">
+      <section>
+        <div class="head"><label for="input">Input</label><button id="clear">Clear</button></div>
+        <div class="code"><pre aria-hidden="true" id="linesIn">1</pre><textarea id="input" spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off" placeholder='{"hello": "world"}'></textarea></div>
+        <div class="foot"><span id="status" role="status">Waiting for JSON</span><button hidden id="jump">Go to error</button></div>
+      </section>
+      <section>
+        <div class="head"><label for="output">Output</label>
+          <button id="copy" disabled><svg><use href="#copyIcon"/></svg>Copy</button>
+          <button id="download" disabled><svg><use href="#downloadIcon"/></svg>Download</button>
+        </div>
+        <div class="code"><pre aria-hidden="true" id="linesOut">1</pre><textarea id="output" spellcheck="false" readonly wrap="off" placeholder="Your result will appear here"></textarea></div>
+        <div class="foot"><span id="details">No output yet</span><span id="feedback" role="status"></span></div>
+      </section>
+    </div>
+    <p id="note" role="alert"></p>
+    <footer><span>Javier Abel</span><a href="https://github.com/JavierAbelDev/json-validator">Source on GitHub ↗</a></footer>
+  </main>
+</body>
+</html>
